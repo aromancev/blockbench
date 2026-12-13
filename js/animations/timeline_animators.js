@@ -444,7 +444,10 @@ export class BoneAnimator extends GeneralAnimator {
 		let use_quaternions = false;
 		if (channel == 'rotation') {
 			use_quaternions = Format.per_animator_rotation_interpolation ? this.quaternion_interpolation : Format.quaternion_interpolation;
+			if (use_quaternions && this.getGroup) this.getGroup();
 		}
+
+		if (this[channel] instanceof Array == false) return false;
 
 		function mapAxes(cb) {
 			if (!Animator._last_values[channel]) Animator._last_values[channel] = [0, 0, 0];
